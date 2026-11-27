@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المستر VIP | تطبيق إدارة الطلاب للمدرس الخصوصي</title>
+<meta name="description" content="نظّم طلابك ومجموعاتك وحصصك ورسومك الشهرية من موبايلك، في تطبيق واحد. جرب النسخة المجانية دلوقتي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0e;
+    --card:rgba(255,255,255,.045);
+    --card-border:rgba(255,255,255,.09);
+    --gold:#f0c445;
+    --gold-soft:#d4af37;
+    --text:#f5f3ee;
+    --muted:#b9b6ae;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Cairo','Noto Kufi Arabic','Noto Sans Arabic',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* hero */
+  .hero{
+    text-align:center;
+    padding:72px 20px 48px;
+    background:
+      radial-gradient(600px 300px at 50% -80px, rgba(240,196,69,.16), transparent 70%),
+      radial-gradient(400px 240px at 85% 60px, rgba(212,175,55,.08), transparent 70%);
+  }
+  .badge{
+    display:inline-block;
+    border:1px solid rgba(240,196,69,.45);
+    color:var(--gold);
+    border-radius:999px;
+    padding:4px 16px;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:18px;
+    background:rgba(240,196,69,.06);
+  }
+  h1{
+    font-size:clamp(40px,9vw,64px);
+    font-weight:800;
+    color:var(--gold);
+    letter-spacing:.5px;
+    margin-bottom:10px;
+  }
+  .hero p{
+    font-size:clamp(17px,4.4vw,21px);
+    color:var(--muted);
+    max-width:560px;
+    margin:0 auto 30px;
+  }
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;
+    text-decoration:none;
+    font-weight:700;
+    font-size:17px;
+    border-radius:14px;
+    padding:13px 30px;
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-gold{
+    background:linear-gradient(135deg,#f5cf5c,#d4af37);
+    color:#171204;
+    box-shadow:0 8px 28px rgba(212,175,55,.28);
+  }
+  .btn-ghost{
+    border:1px solid var(--card-border);
+    color:var(--text);
+    background:var(--card);
+  }
+
+  section{padding:44px 0}
+  h2{
+    text-align:center;
+    font-size:clamp(24px,6vw,32px);
+    font-weight:800;
+    margin-bottom:8px;
+  }
+  .sub{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:30px;
+    font-size:16px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:14px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:20px;
+    backdrop-filter:blur(6px);
+  }
+  .card .icon{display:block;color:var(--gold);margin-bottom:10px}
+  .card .icon svg{width:30px;height:30px}
+  .card h3{font-size:18px;font-weight:700;color:var(--gold);margin-bottom:6px}
+  .card p{font-size:15px;color:var(--muted)}
+
+  /* plans */
+  .plans{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+  }
+  .plan{
+    border-radius:20px;
+    padding:26px 22px;
+    border:1px solid var(--card-border);
+    background:var(--card);
+  }
+  .plan.full{
+    border:1px solid rgba(240,196,69,.5);
+    background:linear-gradient(180deg, rgba(240,196,69,.10), rgba(240,196,69,.03));
+  }
+  .plan h3{font-size:20px;font-weight:800;margin-bottom:4px}
+  .plan.full h3{color:var(--gold)}
+  .plan .tag{font-size:14px;color:var(--muted);margin-bottom:14px;display:block}
+  .plan ul{list-style:none}
+  .plan li{
+    font-size:15.5px;
+    padding:7px 0;
+    border-bottom:1px dashed rgba(255,255,255,.07);
+    color:var(--text);
+  }
+  .plan li:last-child{border-bottom:none}
+  .plan li::before{content:"✓ ";color:var(--gold);font-weight:800}
+
+  /* steps */
+  .steps{counter-reset:step;display:grid;gap:12px}
+  .step{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:16px 18px;
+  }
+  .step .num{
+    counter-increment:step;
+    min-width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,#f5cf5c,#d4af37);
+    color:#171204;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step .num::before{content:counter(step)}
+  .step p{font-size:15.5px}
+
+  /* final cta */
+  .cta{
+    text-align:center;
+    padding:56px 20px 64px;
+    background:radial-gradient(500px 260px at 50% 120%, rgba(240,196,69,.14), transparent 70%);
+  }
+  .cta h2{margin-bottom:10px}
+  .cta p{color:var(--muted);margin-bottom:26px}
+  footer{
+    text-align:center;
+    color:#6f6c64;
+    font-size:13.5px;
+    padding:22px 20px 34px;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">للمدرس الخصوصي "مستر"</span>
+  <h1>المستر VIP</h1>
+  <p>نظّم طلابك ومجموعاتك وحضورك ورسومك الشهرية من موبايلك، في تطبيق واحد سريع وبيشتغل أوفلاين.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="https://t.me/apkmistervip">اطلب التطبيق على تيليجرام</a>
+    <a class="btn btn-ghost" href="#plans">شوف النسخة المجانية</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>كل شغلك مع الطلاب في مكان واحد</h2>
+    <p class="sub">من غير دفاتر ولا إكسل: التطبيق بيرتّب لك كل حاجة</p>
+    <div class="grid">
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5z"/><path d="M6 11.2V15c0 1.6 3 3 6 3s6-1.4 6-3v-3.8"/><path d="M22 9v5"/></svg></span>
+        <h3>ملف لكل طالب</h3>
+        <p>المرحلة، المجموعة، المستوى، ورقم ولي الأمر مع زرار اتصال وواتساب مباشرة.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.2 5.5-5.2s5.5 2 5.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.6 14.5c2.7.4 4.4 2.2 4.4 5"/></svg></span>
+        <h3>مجموعات غير محدودة</h3>
+        <p>أضف مجموعاتك بعدد مفتوح، بترقيم تلقائي، وادخل على أي مجموعة بضغطة واحدة.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 4.8-5.2"/></svg></span>
+        <h3>الحضور والغياب</h3>
+        <p>سجّل الحضور بالألوان في كل حصة، وعدد أيام غياب كل طالب بتواريخها في ملفه.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6.5 10.5v.01M17.5 14.5v.01"/></svg></span>
+        <h3>الرسوم الشهرية</h3>
+        <p>سدد ولم يسدد بلونين واضحين، مع عدد الطلاب وإجمالي المحصل في أول الشاشة.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20v-8"/><path d="M12 20V5"/><path d="M18.5 20v-6"/><path d="M3 20.5h18"/></svg></span>
+        <h3>تقرير شهري لكل طالب</h3>
+        <p>أيام الغياب + تقييم من 10 من التقييمات الأسبوعية، جاهز تشاركه مع ولي الأمر PDF.</p>
+      </div>
+      <div class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><circle cx="9" cy="7" r="2.1"/><path d="M4 13h16"/><circle cx="15" cy="13" r="2.1"/><path d="M4 19h16"/><circle cx="8" cy="19" r="2.1"/></svg></span>
+        <h3>إعدادات على مزاجك</h3>
+        <p>10 ألوان للتطبيق، وضع ليلي، نسخ احتياطي واسترجاع، والعملة اللي تناسبك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>جرّب الأول.. وبعدها فعّل النسخة الكاملة</h2>
+    <p class="sub">تطبيق واحد فيه النسختين</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>النسخة المجانية</h3>
+        <span class="tag">جرّب التطبيق كله قبل ما تدفع</span>
+        <ul>
+          <li>حتى 5 طلاب و5 مجموعات</li>
+          <li>كل الأقسام شغالة للتجربة</li>
+          <li>من غير تسجيل ولا إنترنت</li>
+        </ul>
+      </div>
+      <div class="plan full">
+        <h3>النسخة الكاملة ★</h3>
+        <span class="tag">تفعيل بكود لمدة 10 سنين</span>
+        <ul>
+          <li>عدد طلاب ومجموعات غير محدود</li>
+          <li>كل المميزات مفتوحة بالكامل</li>
+          <li>كود تفعيل واحد لمدة 10 سنين</li>
+          <li>بياناتك محفوظة على موبايلك</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>تبدأ إزاي؟</h2>
+    <p class="sub">3 خطوات وتشتغل</p>
+    <div class="steps">
+      <div class="step"><span class="num"></span><p>كلّمنا على تيليجرام وهنبعتلك التطبيق على موبايلك.</p></div>
+      <div class="step"><span class="num"></span><p>افتح النسخة المجانية وجرّب كل الأقسام بطلابك.</p></div>
+      <div class="step"><span class="num"></span><p>عجبك التطبيق؟ اطلب كود التفعيل وافتح النسخة الكاملة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>جاهز تنظّم شغلك؟</h2>
+  <p>اسأل عن السعر والتفعيل.. بنرد بسرعة</p>
+  <a class="btn btn-gold" href="https://t.me/apkmistervip">تواصل معنا على تيليجرام</a>
+</section>
+
+<footer>المستر VIP — تطبيق إدارة الطلاب للمدرس الخصوصي</footer>
+
+</body>
+</html>
